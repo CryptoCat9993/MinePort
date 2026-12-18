@@ -216,7 +216,7 @@ def ForgeMaker():
         root.withdraw()
         messagebox.showinfo("MinePort", "You have successfully installed a server! the server will now start locally.")
         root.update()
-        subprocess.run("echo  >> forge.txt")
+        subprocess.run("echo  >> forge.txt", shell=True)
         subprocess.run(f'{JAVA_LOCATION} -jar {jarfile} --onlyCheckJava && {JAVA_LOCATION} @user_jvm_args.txt @{unknownforgedirectory}/unix_args.txt "$@"', shell=True)
         serverexit()
 
@@ -302,6 +302,7 @@ def PaperMaker():
         os.system("clear")
         minecraftversion = input("enter the minecraft version, you cannot go down lower than 1.8: ")
         webbrowser.open(f"https://fill-ui.papermc.io/projects/paper/version/{minecraftversion}")
+        os.system("clear")
         print("Step 1: press the paper text button next to projects")
         print("Step 2: press the minecraft version under versions")
         print("Step 3: Press the download icon under bulids")
@@ -310,123 +311,143 @@ def PaperMaker():
         print(dashedline)
         input("press enter to continue")
         os.system("clear")
-        subprocess.Popen(JAVA_LOCATION, "-jar", "paper.jar")
+        src = os.path.expanduser("~/Documents/paper.jar")
+        dst = os.path.expanduser(f"~/.local/share/MinePort/Servers/{servername}/paper.jar")
+        shutil.move(src, dst)
+        subprocess.run([JAVA_LOCATION, "-jar", "paper.jar"])
         with open("eula.txt") as file:
                     content = file.read()
                     eulatrue = content.replace("eula=false", "eula=true")    
                     with open ("eula.txt", "w") as file:
                         file.write(eulatrue)
         os.system("clear")
-        subprocess.Popen(JAVA_LOCATION, "-jar", "paper.jar")
+        subprocess.run("echo  >> paper.txt", shell=True)
+        subprocess.run([JAVA_LOCATION, "-jar", "paper.jar"])
         serverexit()
 def launcherserverpublically():
+                    os.system("clear")
+                    servername = input("enter server name: ")
+                    os.chdir(servername)
                     print("your server is online") 
                     print(dashedline)
                     if os.path.isfile("fabric-server-launch.jar"):
                         for term in terminals_that_exist_lol:
                             if shutil.which(term):
                                 if term == "gnome-terminal":
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "--", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents).strip()
+                                    os.chdir(servername)
                                     subprocess.run([JAVA_LOCATION, "-jar", "fabric-server-launch.jar"])
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                                 else:
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "-e", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read().strip()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents)
+                                    os.chdir(servername)
                                     subprocess.run([JAVA_LOCATION, "-jar", "fabric-server-launch.jar"])
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                     if os.path.isfile("forge.txt"):
                         for term in terminals_that_exist_lol:
                             if shutil.which(term):
                                 if term == "gnome-terminal":
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "--", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents).strip()
+                                    os.chdir(servername)
                                     jar = glob.glob("*[0-9]*.jar")
                                     jarfile = jar[0] if jar else None
                                     unknownforgedirectory = glob.glob("libraries/net/minecraftforge/forge/*")[0]
                                     subprocess.run(f'{JAVA_LOCATION} -jar {jarfile} --onlyCheckJava && {JAVA_LOCATION} @user_jvm_args.txt @{unknownforgedirectory}/unix_args.txt "$@"', shell=True)
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                                 else:
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "-e", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read().strip()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents)
+                                    os.chdir(servername)
+                                    jar = glob.glob("*[0-9]*.jar")
+                                    jarfile = jar[0] if jar else None
                                     unknownforgedirectory = glob.glob("libraries/net/minecraftforge/forge/*")[0]
                                     subprocess.run(f'{JAVA_LOCATION} -jar {jarfile} --onlyCheckJava && {JAVA_LOCATION} @user_jvm_args.txt @{unknownforgedirectory}/unix_args.txt "$@"', shell=True)
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
 
                     if os.path.isfile("neoforge.txt"):
                         for term in terminals_that_exist_lol:
                             if shutil.which(term):
                                 if term == "gnome-terminal":
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "--", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents).strip()
+                                    os.chdir(servername)
                                     unknownneoforgedirectory = glob.glob("libraries/net/neoforged/neoforge/*")[0]
                                     subprocess.run(f'exec {JAVA_LOCATION} @user_jvm_args.txt @{unknownneoforgedirectory}/unix_args.txt "$@"', shell=True)
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                                 else:
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "-e", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read().strip()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents)
+                                    os.chdir(servername)
                                     unknownneoforgedirectory = glob.glob("libraries/net/neoforged/neoforge/*")[0]
                                     subprocess.run(f'exec {JAVA_LOCATION} @user_jvm_args.txt @{unknownneoforgedirectory}/unix_args.txt "$@"', shell=True)
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
+                                    serverexit()
+
+                    if os.path.isfile("paper.txt"):
+                        for term in terminals_that_exist_lol:
+                            if shutil.which(term):
+                                if term == "gnome-terminal":
+                                    os.chdir(BASE_DIR)
+                                    subprocess.Popen([term, "--", "bash", "-c", PLAYIT_COMMAND])
+                                    os.chdir(ServerPath)
+                                    os.chdir(servername)
+                                    subprocess.run([JAVA_LOCATION, "-jar", "paper.jar"])
+                                    os.chdir(BASE_DIR)
+                                    
+                                    serverexit()
+                                else:
+                                    os.chdir(BASE_DIR)
+                                    subprocess.Popen([term, "-e", "bash", "-c", PLAYIT_COMMAND])
+                                    os.chdir(ServerPath)
+                                    os.chdir(servername)
+                                    subprocess.run([JAVA_LOCATION, "-jar", "paper.jar"])
+                                    os.chdir(BASE_DIR)
+                                    
                                     serverexit()
 
                     for term in terminals_that_exist_lol:
                         if shutil.which(term):
                             if term == "gnome-terminal":
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "--", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents).strip()
+                                    os.chdir(servername).strip()
                                     subprocess.run([JAVA_LOCATION, "-jar", "server.jar"])
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                             else:
+                                    os.chdir(BASE_DIR)
                                     subprocess.Popen([term, "-e", "bash", "-c", PLAYIT_COMMAND])
-                                    with open("servername.txt", "r") as file:
-                                        contents = file.read().strip()
                                     os.chdir(ServerPath)
-                                    os.chdir(contents)
+                                    os.chdir(servername)
                                     subprocess.run([JAVA_LOCATION, "-jar", "server.jar"])
                                     os.chdir(BASE_DIR)
-                                    os.remove("servername.txt")
+                                    
                                     serverexit()
                             break
 def startserver():
     os.system("clear")
-    servername = input("enter server name: ")
-    os.chdir(ServerPath)
-    os.chdir(servername)
     print("  __  __ _            _____           _   ")
     print(" |  \/  (_)          |  __ \         | |  ")
     print(" | \  / |_ _ __   ___| |__) |__  _ __| |_ ")
@@ -437,16 +458,14 @@ def startserver():
     print("would you like to start your MinePort Server: 'publically' or 'locally'")
     print("please answer with: 'public' or 'local'")
     print("-------------------------------------------")
-    os.chdir(BASE_DIR)
     os.chdir(ServerPath)
-    os.chdir(servername)
     selection = input(":> ")
     if selection == "public":
-        os.chdir(BASE_DIR)
-        with open("servername.txt", "a") as f:
-            subprocess.run(["echo", servername], stdout=f)
         launcherserverpublically()
     if selection == "local":
+            os.system("clear")
+            servername = input("enter server name: ")
+            os.chdir(servername)
             if os.path.isfile("fabric-server-launch.jar"):
                 os.system("clear")
                 print("Your Server Is online")
@@ -475,7 +494,17 @@ def startserver():
                 print("your server is online")
                 subprocess.run(f'exec {JAVA_LOCATION} @user_jvm_args.txt @{unknownneoforgedirectory}/unix_args.txt "$@"', shell=True)
                 serverexit()
-            os.system("clear")
+            if os.path.isfile("paper.txt"):
+                os.system("clear")
+                print("Your Server Is online")
+                print("type 'exit' to stop")
+                print("share your playit ip to your friends :D")
+                print("your server is online")
+                subprocess.run([JAVA_LOCATION, "-jar", "paper.jar"])
+                serverexit()
+                
+
+
             print("Your Server Is online")
             print("type 'exit' to stop")
             print("share your playit ip to your friends :D")
@@ -816,7 +845,6 @@ def publicservermaking():
     response = requests.get(versionvariable)
     with open ("server.jar", "wb") as file:
         file.write(response.content)
-        
     if Version(minecraftversion) < Version("1.7.10"):
         print("  __  __ _            _____           _   ")
         print(" |  \/  (_)          |  __ \         | |  ")
