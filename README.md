@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
 </p>
 <p align="center">
-  <img alt="Static Badge" src="https://img.shields.io/badge/%20build-Batch-brightgreen?style=for-the-badge&label=Made%20In%3A&labelColor=%23800080&color=%23808080"> <img alt="Static Badge" src="https://img.shields.io/badge/VBS-green?style=for-the-badge"> <img alt="Static Badge" src="https://img.shields.io/badge/Powershell-blue?style=for-the-badge">
+  <img alt="Static Badge" src="https://img.shields.io/badge/%20build-Python-brightgreen?style=for-the-badge&label=Made%20In%3A&labelColor=%23800080&color=%23808080">
 </p>
 
 <p align="center">
