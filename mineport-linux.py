@@ -818,6 +818,9 @@ def publicservermaking():
     if minecraftversion == "26.4":
         versionvariable = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar"
         pass
+    if minecraftversion == "26.4.1":
+        versionvariable = "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar"
+        pass
     if Version(minecraftversion) > Version("26.2"):
         print("WARNING: This Minecraft Version defaultly enforces whitelisting, which means that your going to have to enter your minecraft username so we can automatically put you in the whitelist. when you first login into your minecraft server your going to have to whitelist your friends too with '/whitelist add <friendsname>' but first you need to have operator permissions, make sure you do 'op <myusername>' into the server console.")
         print(dashedline)
@@ -1224,6 +1227,9 @@ def servermaking():
     if minecraftversion == "26.4":
         versionvariable = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar"
         pass
+    if minecraftversion == "26.4.1":
+        versionvariable = "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar"
+        pass
     if Version(minecraftversion) > Version("26.2"):
         os.system("clear")
         print("WARNING: This Minecraft Version defaultly enforces whitelisting, which means that when you first login into your minecraft server your going to have to whitelist your friends too with '/whitelist add <friendsname>' but first you need to have operator permissions, make sure you do 'op <myusername>' into the server console.")
@@ -1293,6 +1299,7 @@ def quit():
     SystemExit
 
 def setup():
+    os.system("clear")
     input("press enter to begin setup")
     os.system("clear")
     print("Welcome to MinePort, Before we start we have to set a few things up...")
