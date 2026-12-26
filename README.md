@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-<img alt="Static Badge" src="https://img.shields.io/badge/v7.0-grey?style=for-the-badge&label=Version&labelColor=blue">
+<img alt="Static Badge" src="https://img.shields.io/badge/v1.0.2-grey?style=for-the-badge&label=Version&labelColor=blue">
 </p>
 
 ## Table of Contents
